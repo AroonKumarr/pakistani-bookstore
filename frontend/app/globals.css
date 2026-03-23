@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #01411C;
+    --color-primary-light: #027A30;
+    --color-accent: #D4A017;
+    --color-accent-light: #F4C430;
+  }
+
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #01411C;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #027A30;
+}
+
+/* Pakistan flag green button hover */
+.btn-primary {
+  @apply bg-[#01411C] text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200;
+}
+
+.btn-primary:hover {
+  @apply bg-[#027A30] shadow-lg transform translate-y-[-1px];
+}
+
+.btn-secondary {
+  @apply bg-[#D4A017] text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200;
+}
+
+.btn-secondary:hover {
+  @apply bg-[#F4C430] shadow-lg transform translate-y-[-1px];
+}
+
+/* Book card hover effect */
+.book-card {
+  @apply transition-all duration-300;
+}
+
+.book-card:hover {
+  @apply shadow-xl transform -translate-y-1;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #01411C 0%, #027A30 50%, #D4A017 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero pattern */
+.hero-pattern {
+  background-color: #01411C;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Cart drawer animation */
+.cart-drawer-enter {
+  transform: translateX(100%);
+}
+
+.cart-drawer-enter-active {
+  transform: translateX(0);
+  transition: transform 300ms ease-out;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Floating chat button */
+.chat-float-btn {
+  @apply fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#01411C] text-white rounded-full shadow-2xl flex items-center justify-center text-xl transition-all duration-300 hover:bg-[#027A30] hover:scale-110;
+}
+
+/* Pakistani crescent star pattern for decorative elements */
+.pk-pattern {
+  background-image: radial-gradient(circle, #D4A017 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Toast animations */
+@keyframes toast-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.toast-enter {
+  animation: toast-in 0.3s ease-out;
+}
+
+/* Category pill active state */
+.category-pill {
+  @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border;
+}
+
+.category-pill-active {
+  @apply bg-[#01411C] text-white border-[#01411C];
+}
+
+.category-pill-inactive {
+  @apply bg-white text-gray-700 border-gray-200 hover:border-[#01411C] hover:text-[#01411C];
+}
